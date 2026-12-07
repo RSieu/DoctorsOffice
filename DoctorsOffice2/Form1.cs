@@ -99,7 +99,7 @@ namespace DoctorsOffice
 
         private void radHMO_CheckedChanged(object sender, EventArgs e)
         {
-            if (radHMO.Checked) 
+            if (radHMO.Checked)
             {
                 selectedPlan = DoctorOffice.PLAN_HMO; //if the radio button is checked, set the selectedPlan variable to the HMO plan constant defined in the DoctorOffice class.
             }
@@ -107,7 +107,7 @@ namespace DoctorsOffice
 
         private void radPPO_CheckedChanged(object sender, EventArgs e)
         {
-            if (radPPO.Checked) selectedPlan = DoctorOffice.PLAN_PPO;
+            if (radPPO.Checked)
             {
                 selectedPlan = DoctorOffice.PLAN_PPO;
             }
@@ -181,6 +181,56 @@ namespace DoctorsOffice
         private void lblPatientName_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void printLogFileToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            // This is the max number of lines to be read in
+            const int MAX_LINES = 1000;
+            // This declares an array of strings to hold ALL the lines of the file
+            string[] logLines = new string[MAX_LINES];
+            // This keeps track of how many lines are actually read in
+            int numLines = 0;
+
+            StreamReader sr = File.OpenText(transactionFileName);
+            while (!sr.EndOfStream)
+            {
+                logLines[numLines] = sr.ReadLine();
+
+                // Increment the counter at the very end of the loop
+                numLines++;
+            }
+            sr.Close();
+
+            lstOutput.Items.Clear();
+
+            // Number of lines the beginning and end of the transaction are from the Insurance Type line
+            // [i - 2] ************** Transaction Output at ... ****************
+            // [i - 1] Patient Name:      ...
+            // [i]     Insurance Type:    HMO / PPO / None
+            // [i + 1] Copay Rate:        ...
+            // [i + 2] Visit Cost:        ...
+            // [i + 3] Insurance Portion: ...
+            // [i + 4] Patient Copay:     ...
+            int begTrans = 2;
+            int endTrans = 4;
+
+            // This loop goes through each line read in
+            for (int i = 0; i < numLines; i++)
+            {
+                // Determine if the line is the radio button line and
+                // if the transaction matches the current radio button
+                if (logLines[i].Contains("Insurance Type:    " + selectedPlan))
+                {
+                    for (int j = i - begTrans; j <= i + endTrans; j++)
+                    {
+                        outputMsg(logLines[j], LISTBOX);
+                    }
+
+                    // Advance i past the lines that were just printed
+                    i = i + endTrans;
+                }
+            }
         }
     }
 }

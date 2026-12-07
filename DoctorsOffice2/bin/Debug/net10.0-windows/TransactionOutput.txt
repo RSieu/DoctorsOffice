@@ -113,3 +113,52 @@ Copay Rate:        25%
 Visit Cost:        $122,223.00
 Insurance Portion: $91,667.25
 Patient Copay:     $30,555.75
+************** Transaction Output at 12/7/2026 11:14:57 AM ****************
+Patient Name:      ravindra
+Insurance Type:    HMO
+Copay Rate:        15%
+Visit Cost:        $10,000.00
+Insurance Portion: $8,500.00
+Patient Copay:     $1,500.00
+************** Transaction Output at 12/7/2026 11:15:02 AM ****************
+Patient Name:      ravindra
+Insurance Type:    PPO
+Copay Rate:        25%
+Visit Cost:        $10,000.00
+Insurance Portion: $7,500.00
+Patient Copay:     $2,500.00
+************** Transaction Output at 12/7/2026 11:15:05 AM ****************
+Patient Name:      ravindra
+Insurance Type:    None
+Copay Rate:        100%
+Visit Cost:        $10,000.00
+Insurance Portion: $0.00
+Patient Copay:     $10,000.00
+************** Transaction Output at 12/7/2026 12:19:41 PM ****************
+Patient Name:      frary
+Insurance Type:    HMO
+Copay Rate:        15%
+Visit Cost:        $100.00
+Insurance Portion: $85.00
+Patient Copay:     $15.00
+************** Transaction Output at 12/7/2026 12:22:09 PM ****************
+Patient Name:      Test 1
+Insurance Type:    HMO
+Copay Rate:        15%
+Visit Cost:        $100.00
+Insurance Portion: $85.00
+Patient Copay:     $15.00
+************** Transaction Output at 12/7/2026 12:22:23 PM ****************
+Patient Name:      Test 2
+Insurance Type:    PPO
+Copay Rate:        25%
+Visit Cost:        $110.00
+Insurance Portion: $82.50
+Patient Copay:     $27.50
+************** Transaction Output at 12/7/2026 12:22:39 PM ****************
+Patient Name:      Test 2
+Insurance Type:    None
+Copay Rate:        100%
+Visit Cost:        $120.00
+Insurance Portion: $0.00
+Patient Copay:     $120.00
